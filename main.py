@@ -37,6 +37,7 @@ def solve(nums):
 
     answers = [0] * q
     dist = [INF] * n
+    pop, push = heappop, heappush
     for source, (queries, targets) in by_source.items():
         remaining = len(targets)
         touched = [source]
@@ -44,7 +45,7 @@ def solve(nums):
         heap = [(0, source)]
         settled = {}
         while heap and remaining:
-            d, u = heappop(heap)
+            d, u = pop(heap)
             if d != dist[u]:
                 continue
             if u in targets:
@@ -58,7 +59,7 @@ def solve(nums):
                     if dist[v] == INF:
                         touched.append(v)
                     dist[v] = nd
-                    heappush(heap, (nd, v))
+                    push(heap, (nd, v))
         for qi, t in queries:
             answers[qi] = settled.get(t, -1)
         for node in touched:
